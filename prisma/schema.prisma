@@ -144,3 +144,20 @@ model Comment {
   @@index([approved, createdAt])
   @@map("comments")
 }
+
+// Subscriber model - for blog newsletter signups
+model Subscriber {
+  id                String   @id @default(cuid())
+  email             String   @unique
+  name              String?
+  status            String   @default("active") // active, unsubscribed
+  unsubscribeToken  String   @unique @default(cuid())
+  subscribedAt      DateTime @default(now())
+  unsubscribedAt    DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@map("subscribers")
+}

@@ -4,6 +4,7 @@ import { PostGrid } from "@/components/blog/post-grid";
 import { PostCard } from "@/components/blog/post-card";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { getFeaturedPosts, getRecentPosts } from "@/lib/mock-data";
+import { SubscribeForm } from "@/components/common/subscribe-form";
 
 /**
  * Home page with ASCII/cyberpunk aesthetic
@@ -182,36 +183,8 @@ export default function HomePage() {
             </div>
 
             <div className="tech-border p-8 md:p-12 space-y-6">
-              <div className="text-center space-y-4">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight font-mono">
-                  STAY_UPDATED
-                </h2>
-                <p className="text-white/60 font-mono text-sm">
-                  &gt; Subscribe to our newsletter and get the latest articles
-                  <br className="hidden md:block" />
-                  delivered to your inbox.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto pt-4">
-                <input
-                  type="email"
-                  placeholder="ENTER_EMAIL_ADDRESS"
-                  className="flex h-12 w-full border border-white/40 bg-black px-4 py-2 text-sm font-mono tracking-wide text-white placeholder:text-white/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 disabled:cursor-not-allowed disabled:opacity-50"
-                  aria-label="Email address"
-                />
-                <Button 
-                  type="submit" 
-                  className="sm:w-auto font-mono tracking-widest border border-white/40 bg-white text-black hover:bg-white/90 h-12 px-8"
-                >
-                  [ SUBSCRIBE ]
-                </Button>
-              </div>
-
-              <div className="text-center">
-                <p className="text-xs text-white/40 font-mono">
-                  {'// We respect your privacy. Unsubscribe at any time.'}
-                </p>
+              <div className="flex justify-center">
+                <SubscribeForm />
               </div>
 
               {/* Decorative Dots */}
