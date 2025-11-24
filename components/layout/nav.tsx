@@ -10,6 +10,7 @@ const navItems: NavItem[] = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Sign Up", href: "/signup" },
 ];
 
 /**

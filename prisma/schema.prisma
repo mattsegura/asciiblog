@@ -14,12 +14,15 @@ model Author {
   id          String    @id @default(cuid())
   name        String
   email       String    @unique
+  password    String    // Hashed password for authentication
   bio         String?   @db.Text
   avatar      String?
   socialLinks Json?     // Store social media links as JSON
+  role        String    @default("user") // user, admin, etc.
+  verified    Boolean   @default(false) // Email verification status
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
-  
+
   // Relations
   posts       Post[]
   comments    Comment[]
