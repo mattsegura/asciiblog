@@ -1,0 +1,146 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Author model - represents blog authors/users
+model Author {
+  id          String    @id @default(cuid())
+  name        String
+  email       String    @unique
+  bio         String?   @db.Text
+  avatar      String?
+  socialLinks Json?     // Store social media links as JSON
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  // Relations
+  posts       Post[]
+  comments    Comment[]
+
+  @@index([email])
+  @@map("authors")
+}
+
+// Category model - for organizing posts
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  posts       PostCategory[]
+
+  @@index([slug])
+  @@map("categories")
+}
+
+// Tag model - for tagging posts
+model Tag {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  posts     PostTag[]
+
+  @@index([slug])
+  @@map("tags")
+}
+
+// Post model - main blog post entity
+model Post {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  content     String    @db.Text
+  excerpt     String?   @db.Text
+  coverImage  String?
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  viewCount   Int       @default(0)
+  readingTime Int?      // in minutes
+  authorId    String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  // Relations
+  author      Author         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  categories  PostCategory[]
+  tags        PostTag[]
+  comments    Comment[]
+
+  @@index([slug])
+  @@index([authorId])
+  @@index([published, publishedAt])
+  @@map("posts")
+}
+
+// Junction table for Post-Category many-to-many relationship
+model PostCategory {
+  id         String   @id @default(cuid())
+  postId     String
+  categoryId String
+  createdAt  DateTime @default(now())
+  
+  // Relations
+  post       Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, categoryId])
+  @@index([postId])
+  @@index([categoryId])
+  @@map("post_categories")
+}
+
+// Junction table for Post-Tag many-to-many relationship
+model PostTag {
+  id        String   @id @default(cuid())
+  postId    String
+  tagId     String
+  createdAt DateTime @default(now())
+  
+  // Relations
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag       Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, tagId])
+  @@index([postId])
+  @@index([tagId])
+  @@map("post_tags")
+}
+
+// Comment model - for post comments with threading support
+model Comment {
+  id        String    @id @default(cuid())
+  content   String    @db.Text
+  postId    String
+  authorId  String
+  parentId  String?   // For nested/threaded comments
+  approved  Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  
+  // Relations
+  post      Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    Author    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent    Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("CommentReplies")
+
+  @@index([postId])
+  @@index([authorId])
+  @@index([parentId])
+  @@index([approved, createdAt])
+  @@map("comments")
+}

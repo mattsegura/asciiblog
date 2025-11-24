@@ -1,0 +1,38 @@
+
+> blog@1.0.0 dev
+> next dev -p 3002
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/matthewsegura/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * /Users/matthewsegura/Documents/Dev/blog/package-lock.json
+
+   ▲ Next.js 15.5.6
+   - Local:        http://localhost:3002
+   - Network:      http://192.168.1.89:3002
+   - Environments: .env
+   - Experiments (use with caution):
+     · serverActions
+
+ ✓ Starting...
+ ✓ Ready in 1259ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.6s (753 modules)
+ ✓ Compiled in 495.6s (280 modules)
+ GET / 200 in 498497ms
+ ✓ Compiled in 134ms (280 modules)
+ ✓ Compiled in 96ms (280 modules)
+ GET / 200 in 284ms
+ GET / 200 in 311ms
+ ✓ Compiled /blog in 378ms (724 modules)
+ GET /blog 200 in 650ms
+ GET / 200 in 774ms
+ GET /blog 200 in 88ms
+ ✓ Compiled /about in 195ms (729 modules)
+ GET /about 200 in 295ms
+ ✓ Compiled /contact in 323ms (740 modules)
+ GET /contact 200 in 416ms
+ GET / 200 in 76ms
+ GET /blog 200 in 95ms
