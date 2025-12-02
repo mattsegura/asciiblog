@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
  */
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [currentTime, setCurrentTime] = useState<string>("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +21,18 @@ export function Header() {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    // Set initial time
+    setCurrentTime(new Date().toLocaleTimeString('en-US', { hour12: false }));
+
+    // Update time every second
+    const timer = setInterval(() => {
+      setCurrentTime(new Date().toLocaleTimeString('en-US', { hour12: false }));
+    }, 1000);
+
+    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -41,8 +54,8 @@ export function Header() {
                 <span className="hidden sm:inline">ONLINE</span>
               </span>
             </div>
-            <div className="hidden lg:block tracking-widest">
-              {new Date().toLocaleTimeString('en-US', { hour12: false })}
+            <div className="hidden lg:block tracking-widest" suppressHydrationWarning>
+              {currentTime || "00:00:00"}
             </div>
             <div className="tracking-widest">
               LAT: 37.77° N
